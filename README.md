@@ -19,7 +19,7 @@ To write a yacc program to recognize a valid arithmetic expression that uses ope
 
 ### exp3cd.l file
 
-```
+```lex
 %{
 #include "y.tab.h"
 #include <stdio.h>
@@ -55,7 +55,7 @@ int yywrap()
 
 ### exp3cd.y file
 
-```
+```lex
 
 %{
 #include <stdio.h>
