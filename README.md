@@ -1,5 +1,9 @@
 # Ex-3-RECOGNITION-OF-A-VALID-ARITHMETIC-EXPRESSION-THAT-USES-OPERATOR-AND-USING-YACC
-# Date:
+
+## Developed By:Srinivas J
+## Register No.:212225230276
+
+# Date: 04-12-2026
 # AIM
 To write a yacc program to recognize a valid arithmetic expression that uses operator +,- ,* and /.
 # ALGORITHM
@@ -12,6 +16,105 @@ To write a yacc program to recognize a valid arithmetic expression that uses ope
 7.	Compile these with the C compiler as gcc lex.yy.c y.tab.c
 8.	Enter an arithmetic expression as input and the tokens are identified as output.
 # PROGRAM
+
+### exp3cd.l file
+
+```
+%{
+#include "y.tab.h"
+#include <stdio.h>
+%}
+
+%%
+
+[0-9]+                  { return NUMBER; }
+[a-zA-Z][a-zA-Z0-9]*    { return ID; }
+
+"+"                     { return '+'; }
+"-"                     { return '-'; }
+"*"                     { return '*'; }
+"/"                     { return '/'; }
+"("                     { return '('; }
+")"                     { return ')'; }
+"="                     { return '='; }
+
+[ \t]+                  ;
+
+\n                      { return 0; }
+
+.                       { return yytext[0]; }
+
+%%
+
+int yywrap()
+{
+    return 1;
+}
+
+```
+
+### exp3cd.y file
+
+```
+
+%{
+#include <stdio.h>
+#include <stdlib.h>
+
+int yylex(void);
+void yyerror(const char *s);
+%}
+
+%token NUMBER ID
+
+%%
+
+statement:
+        expr '=' expr
+      | expr
+        ;
+
+expr:
+        expr '+' term
+      | expr '-' term
+      | term
+      ;
+
+term:
+        term '*' factor
+      | term '/' factor
+      | factor
+      ;
+
+factor:
+        '(' expr ')'
+      | NUMBER
+      | ID
+      ;
+
+%%
+
+int main()
+{
+    printf("Enter Expression:\n");
+
+    if (yyparse() == 0)
+        printf("\nValid Arithmetic Expression\n");
+    else
+        printf("\nInvalid Arithmetic Expression\n");
+
+    return 0;
+}
+
+void yyerror(const char *s)
+{
+}
+
+```
+
 # OUTPUT
+
+<img width="927" height="608" alt="726776103-d167f3da-defb-4074-a2af-0de47bb23120" src="https://github.com/user-attachments/assets/2587a735-a1d0-4979-ad46-566622862122" />
+
 # RESULT
 A YACC program to recognize a valid arithmetic expression that uses operator +,-,* and / is executed successfully and the output is verified.
