@@ -17,7 +17,7 @@ To write a yacc program to recognize a valid arithmetic expression that uses ope
 8.	Enter an arithmetic expression as input and the tokens are identified as output.
 # PROGRAM
 
-### exp3cd.l file
+### exp3_276.l file
 
 ```lex
 %{
@@ -53,7 +53,7 @@ int yywrap()
 
 ```
 
-### exp3cd.y file
+### exp3_276.y file
 
 ```lex
 
